@@ -70,27 +70,18 @@ pipeline {
 
         }
 
-        stage('Deploy Container') {
-
-            steps {
-
-                sh '''
-
-                docker stop backend-container || true
-
-                docker rm backend-container || true
-
-                docker run -d -p 3000:3000 \
-
-                --name backend-container \
-
-                $ECR_REPO:$IMAGE_TAG
-
-                '''
-
-            }
-
-        }
+stage('Deploy Container') {
+    steps {
+        sh '''
+        docker stop backend-container || true
+        docker rm backend-container || true
+        docker run -d \
+        --name backend-container \
+        -p 3000:3000 \
+        158648291607.dkr.ecr.us-east-1.amazonaws.com/backend-app:latest
+        '''
+    }
+}
 
     }
 
